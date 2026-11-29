@@ -1,0 +1,5 @@
+services:
+  notebooks:
+    build: .
+    ports: ["8888:8888"]
+    volumes: ["./notebooks:/work/notebooks", "./data:/work/data"]

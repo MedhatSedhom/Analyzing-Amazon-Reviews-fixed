@@ -1,0 +1,9 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t amazon-reviews .
+      - run: docker run --rm amazon-reviews python -c "import gensim, nltk, pandas, pyLDAvis; print('ok')"
